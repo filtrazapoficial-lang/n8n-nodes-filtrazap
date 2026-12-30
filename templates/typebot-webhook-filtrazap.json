@@ -1,0 +1,104 @@
+{
+  "name": "FiltraZap Cloud — Validar Leads do Typebot / Webhook (Anti-Erro 131026 & Zero Ban)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "novo-lead-whatsapp",
+        "options": {}
+      },
+      "id": "1",
+      "name": "Webhook (Typebot / Landing Page)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://filtrazap.top/api/v1/verify",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-API-Key",
+              "value": "fz_test_COLE_SUA_CHAVE_AQUI"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"numbers\": [\"{{ $json.body.phone || $json.phone || '5511999998888' }}\"],\n  \"countryCode\": \"55\"\n}",
+        "options": {}
+      },
+      "id": "2",
+      "name": "FiltraZap Cloud API (Zero QR Code)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        500,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-1",
+              "leftValue": "={{ $json.results[0].exists }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "3",
+      "name": "Tem WhatsApp Ativo?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        760,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Webhook (Typebot / Landing Page)": {
+      "main": [
+        [
+          {
+            "node": "FiltraZap Cloud API (Zero QR Code)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "FiltraZap Cloud API (Zero QR Code)": {
+      "main": [
+        [
+          {
+            "node": "Tem WhatsApp Ativo?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}
