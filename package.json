@@ -1,0 +1,36 @@
+{
+  "name": "n8n-nodes-filtrazap",
+  "version": "1.0.0",
+  "description": "Official n8n Community Node for FiltraZap Cloud (https://filtrazap.top) — Validate WhatsApp numbers in real time without QR Code, prevent Meta Cloud API Error 131026, and protect Evolution API / Typebot / CRM workflows.",
+  "keywords": [
+    "n8n-community-node-package",
+    "n8n",
+    "whatsapp",
+    "whatsapp-validator",
+    "validador-whatsapp",
+    "filtrazap",
+    "typebot",
+    "evolution-api",
+    "meta-cloud-api"
+  ],
+  "license": "MIT",
+  "homepage": "https://filtrazap.top/api-docs",
+  "author": {
+    "name": "FiltraZap Cloud",
+    "url": "https://filtrazap.top"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/filtrazapoficial-lang/n8n-nodes-filtrazap.git"
+  },
+  "main": "index.js",
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": [
+      "credentials/FiltraZapApi.credentials.js"
+    ],
+    "nodes": [
+      "nodes/FiltraZap/FiltraZap.node.js"
+    ]
+  }
+}
